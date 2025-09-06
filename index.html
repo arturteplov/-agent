@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agentic AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <h1>Agentic AI</h1>
+        <p class="subtitle">Chat with an agent that can use tools.</p>
+      </header>
+
+      <section class="settings" aria-label="Settings">
+        <div class="field">
+          <label for="provider">Provider</label>
+          <select id="provider">
+            <option value="openai">OpenAI</option>
+            <option value="local">Local Demo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="apiKey">API Key</label>
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          <label class="remember"><input id="rememberKey" type="checkbox" /> Remember in this browser</label>
+        </div>
+        <div class="field">
+          <label for="model">Model</label>
+          <input id="model" type="text" value="gpt-4o-mini" />
+        </div>
+
+        <details class="advanced">
+          <summary>Advanced</summary>
+          <div class="field">
+            <label for="systemPrompt">System Prompt</label>
+            <textarea id="systemPrompt" rows="3" placeholder="You are a helpful agent that plans, uses tools, and answers concisely."></textarea>
+          </div>
+          <div class="field inline">
+            <label>Tools</label>
+            <label><input type="checkbox" id="toolCalc" checked /> Calculator</label>
+            <label><input type="checkbox" id="toolWeb" checked /> Web Fetch</label>
+            <label><input type="checkbox" id="toolMemory" checked /> Memory</label>
+          </div>
+          <div class="field">
+            <label for="maxSteps">Max Tool Steps</label>
+            <input id="maxSteps" type="number" value="3" min="1" max="8" />
+          </div>
+        </details>
+      </section>
+
+      <main class="chat" aria-label="Chat">
+        <div id="messages" class="messages" aria-live="polite" aria-atomic="false"></div>
+        <form id="composer" class="composer">
+          <textarea id="input" rows="2" placeholder="Ask me anything... (Shift+Enter for newline)"></textarea>
+          <button id="send" type="submit" title="Send">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
